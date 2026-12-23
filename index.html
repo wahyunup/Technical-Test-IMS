@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="min-h-screen bg-slate-100 flex items-center justify-center p-5">
+    <div class="w-full max-w-lg bg-white rounded-2xl shadow-lg p-6">
+      <h1 class="text-2xl font-bold text-gray-800 mb-2">
+        Kalkulator Kredit Mobil
+      </h1>
+      <p class="text-gray-500 mb-6">
+        Hitung estimasi angsuran kredit kendaraan.
+      </p>
+
+      <form id="creditForm" class="space-y-4">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">
+            Harga OTR (Rp)
+          </label>
+          <input
+            disabled
+            type="number"
+            id="otr"
+            value="240000000"
+            min="1"
+            required
+            class="w-full border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">
+            DP (%)
+          </label>
+          <input
+            disabled
+            type="number"
+            id="dp"
+            value="20"
+            min="0"
+            max="100"
+            required
+            class="w-full border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">
+            Tenor (bulan)
+          </label>
+          <input
+            disabled
+            type="number"
+            id="tenor"
+            value="18"
+            min="1"
+            required
+            class="w-full border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+        </div>
+
+        <button
+          type="submit"
+          class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg transition"
+        >
+          Hitung Angsuran
+        </button>
+      </form>
+
+      <div id="result" class="hidden mt-6 border-t pt-5 space-y-3">
+        <h2 class="text-lg font-bold text-gray-800">Hasil Perhitungan</h2>
+
+        <div class="flex justify-between text-sm">
+          <span class="text-gray-500">Nominal DP</span>
+          <span id="nominalDp" class="font-semibold"></span>
+        </div>
+
+        <div class="flex justify-between text-sm">
+          <span class="text-gray-500">Pokok Utang</span>
+          <span id="pokokHutang" class="font-semibold"></span>
+        </div>
+
+        <div class="flex justify-between text-sm">
+          <span class="text-gray-500">Persentase Bunga</span>
+          <span id="persentaseBunga" class="font-semibold"></span>
+        </div>
+
+        <div class="bg-blue-50 rounded-xl p-4 mt-4">
+          <p class="text-sm text-blue-600">Angsuran per Bulan</p>
+          <p id="angsuran" class="text-2xl font-bold text-blue-700"></p>
+        </div>
+      </div>
+
+      <p id="error" class="hidden text-sm text-red-600 mt-4"></p>
+    </div>
+  </body>
+  <script src="/penghitung angsuran/index.js"></script>
+</html>
